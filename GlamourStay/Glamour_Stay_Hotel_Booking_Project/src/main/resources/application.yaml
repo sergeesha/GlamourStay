@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: glamour-stay
+  datasource:
+    # Файловая H2-база: данные сохраняются между перезапусками приложения.
+    # Файл glamour-stay-db.mv.db создастся рядом с pom.xml при первом запуске.
+    url: "jdbc:h2:file:./glamour-stay-db;DB_CLOSE_ON_EXIT=FALSE"
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      # Консоль можно открыть в браузере: http://localhost:8080/h2-console
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always

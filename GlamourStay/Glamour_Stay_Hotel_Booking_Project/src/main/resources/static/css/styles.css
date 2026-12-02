@@ -1,0 +1,292 @@
+:root {
+    --ink: #38242c;
+    --muted: #8b727b;
+    --rose: #f0a9ba;
+    --rose-deep: #b65d78;
+    --rose-pale: #fce0e5;
+    --rose-light: #fff4f4;
+    --cream: #fffdfb;
+    --line: #eed6dc;
+    --green: #487b68;
+    --shadow: 0 20px 60px rgba(81, 43, 56, .08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background-color: #fffaf8;
+    /* Основной фон оставляем молочным: леопардовый принт используется в декоративных блоках. */
+    background-image: none;
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+button, select { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--rose-deep); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.site-header {
+    width: min(1220px, calc(100% - 72px));
+    height: 88px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(234, 220, 221, .8);
+}
+.brand { display: inline-flex; align-items: center; gap: 11px; min-width: 190px; }
+.brand-mark {
+    width: 39px; height: 39px; display: grid; place-items: center; border-radius: 50%;
+    background: #f1d9dd; color: #7d3f52; font-family: "Playfair Display", Georgia, serif;
+    font-style: italic; font-size: 28px; line-height: 1; border: 1px solid #e4c4cc;
+}
+.brand-copy { display: grid; line-height: 1.1; gap: 5px; }
+.brand-copy strong { font-family: "Playfair Display", Georgia, serif; font-size: 21px; letter-spacing: -.5px; font-weight: 600; }
+.brand-copy small { color: var(--muted); font-size: 8px; font-weight: 700; letter-spacing: 2px; }
+.main-nav { display: flex; align-items: center; gap: 36px; height: 100%; }
+.nav-link { position: relative; color: #75656b; font-size: 13px; transition: color .2s ease; }
+.nav-link:hover, .nav-link.active { color: var(--ink); }
+.nav-link.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -33px; height: 2px; background: var(--rose-deep); }
+.header-cta { display: inline-flex; align-items: center; gap: 20px; padding: 12px 17px; border: 1px solid var(--line); border-radius: 3px; font-size: 12px; font-weight: 700; transition: border-color .2s, background .2s; }
+.header-cta:hover { border-color: var(--rose); background: #fcf3f4; }
+
+.hero {
+    width: min(1220px, calc(100% - 72px)); margin: 0 auto; min-height: 488px;
+    padding: 64px 0 53px; display: grid; grid-template-columns: 1fr .92fr; align-items: center; gap: 42px;
+}
+/* Леопардовый принт не должен покрывать весь hero-блок — он остаётся только в квадрате справа (.hero-art). */
+.hero-leopard {
+    background: transparent;
+}
+.hero-copy { padding: 5px 0 0 18px; }
+.eyebrow { margin: 0 0 13px; color: var(--rose-deep); font-size: 9px; line-height: 1.5; font-weight: 700; letter-spacing: 2.15px; }
+.eyebrow-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--rose); }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; }
+h1 { margin: 0; font-size: clamp(37px, 4vw, 54px); letter-spacing: -1.6px; line-height: 1.16; }
+h1 em { color: var(--rose-deep); font-weight: 500; }
+.hero-description { max-width: 450px; margin: 21px 0 22px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.text-link { display: inline-flex; align-items: center; gap: 11px; padding-bottom: 5px; border-bottom: 1px solid #d9acb6; color: var(--rose-deep); font-size: 12px; font-weight: 700; }
+.text-link span { font-size: 16px; }
+.hero-footnote { display: flex; align-items: center; gap: 11px; margin-top: 47px; color: var(--muted); font-size: 10px; line-height: 1.55; }
+.tiny-flower { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 50%; color: var(--rose-deep); background: var(--rose-light); font-size: 18px; }
+
+.hero-art {
+    position: relative; min-height: 350px; height: 100%; overflow: hidden; isolation: isolate;
+    background-color: #fff0ed;
+    /* Используем исходную картинку с розовым леопардовым принтом без серых овалов и цветных фильтров. */
+    background-image: url("/images/leopard-pattern.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 3px 3px 82px 3px;
+    border: 1px solid rgba(224, 151, 172, .28);
+    box-shadow: var(--shadow);
+}
+.hero-art::before {
+    content: none;
+}
+.art-frame { position: absolute; border: 1px solid rgba(255,255,255,.72); pointer-events: none; z-index: 1; }
+.art-frame-back { inset: 17px 18px 17px 18px; }
+.art-texture { display: none; }
+.art-caption { position: absolute; z-index: 2; left: 31px; top: 29px; right: 30px; display: flex; justify-content: space-between; color: rgba(63, 39, 48, .68); font-size: 8px; letter-spacing: 1.8px; font-weight: 700; }
+.art-stamp { position: absolute; z-index: 2; width: 119px; height: 119px; right: 11%; bottom: 12%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; color: #51323b; background: rgba(255,248,247,.84); transform: rotate(-8deg); box-shadow: 0 8px 30px rgba(73,39,49,.08); }
+.art-stamp span { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 32px; line-height: 1.05; }
+.art-stamp small { text-align: center; text-transform: uppercase; letter-spacing: 1.3px; font-size: 8px; line-height: 1.5; }
+.art-side-label { position: absolute; z-index: 2; left: 30px; bottom: 34px; color: rgba(63,39,48,.65); font-size: 8px; font-weight: 700; letter-spacing: 2px; writing-mode: vertical-rl; transform: rotate(180deg); }
+
+.search-wrap { width: min(1220px, calc(100% - 72px)); margin: 0 auto; padding: 34px 35px 38px; background: rgba(255, 244, 244, .94); border: 1px solid #f0d6dd; }
+.search-heading, .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+.search-heading h2, .section-heading h2, .booking-intro h2 { margin: 0; font-size: 29px; letter-spacing: -.5px; line-height: 1.2; }
+.search-heading > p, .section-note { margin: 0 0 4px; color: var(--muted); font-size: 11px; }
+.search-panel { display: grid; grid-template-columns: 1.16fr 1.15fr .9fr .9fr .8fr auto; gap: 0; margin-top: 24px; padding: 8px; background: var(--cream); border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(81,43,56,.035); }
+.field { min-width: 0; display: flex; align-items: center; gap: 9px; padding: 7px 12px; border-right: 1px solid #eee4e4; }
+.field-icon { flex: 0 0 auto; color: var(--rose-deep); font-size: 20px; line-height: 1; }
+.field-content { min-width: 0; display: grid; gap: 4px; width: 100%; }
+.field-content small { color: var(--muted); font-size: 8px; font-weight: 700; letter-spacing: 1.1px; }
+.field input, .field select { width: 100%; min-width: 0; border: 0; outline: 0; padding: 0; color: var(--ink); background: transparent; font-size: 11px; }
+.field input::placeholder { color: #b9aaae; }
+.field input[type="date"] { color-scheme: light; font-size: 10px; }
+.field select { appearance: none; }
+.search-button { align-self: stretch; white-space: nowrap; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 17px; min-height: 45px; border: 0; border-radius: 2px; padding: 12px 18px; font-size: 11px; font-weight: 700; transition: background .2s, transform .2s; }
+.button:hover { transform: translateY(-1px); }
+.button-dark { color: #fff; background: var(--ink); }
+.button-dark:hover { background: #54313f; }
+.global-message { margin: 14px 0 0; padding: 9px 12px; color: #6d3547; background: #f8e7e9; border-left: 2px solid var(--rose-deep); font-size: 12px; }
+.global-message.success { color: #315d4e; background: #eaf4ef; border-color: var(--green); }
+
+.section-block { width: min(1220px, calc(100% - 72px)); margin: 0 auto; padding: 74px 0 8px; scroll-margin-top: 25px; }
+.section-heading { margin-bottom: 24px; }
+.section-heading .eyebrow { margin-bottom: 10px; }
+.section-heading h2 { font-size: clamp(26px, 2.7vw, 34px); }
+.section-note { padding-bottom: 5px; }
+.hotel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.hotel-card { min-width: 0; background: #fff; border: 1px solid var(--line); transition: box-shadow .2s, transform .2s; }
+.hotel-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.hotel-card-top, .hotel-card-top.top-two, .hotel-card-top.top-three {
+    position: relative; height: 145px; overflow: hidden;
+    /* Леопардовый принт также используется в верхней части карточек отелей. */
+    background-color: #fce0e5;
+    background-image: url("/images/leopard-pattern.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+/* Не рисуем искусственные тёмные пятна поверх референса: используем исходную текстуру. */
+.hotel-card-top::before, .hotel-card-top::after { content: none; }
+.hotel-number { position: absolute; left: 16px; top: 15px; z-index: 1; color: rgba(62,36,46,.72); font-size: 8px; font-weight: 700; letter-spacing: 1.6px; }
+.hotel-category { position: absolute; right: 13px; top: 13px; z-index: 1; padding: 5px 8px; color: #6e3d4b; background: rgba(255,253,251,.85); font-size: 8px; letter-spacing: 1px; text-transform: uppercase; }
+.hotel-card-body { padding: 20px 20px 17px; }
+.hotel-location { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; color: var(--muted); font-size: 10px; }
+.hotel-location span { color: var(--rose-deep); }
+.hotel-card h3 { margin: 0 0 9px; font-size: 22px; line-height: 1.25; }
+.hotel-address { min-height: 19px; margin: 0 0 17px; color: var(--muted); font-size: 11px; }
+.hotel-card-bottom { display: flex; align-items: end; justify-content: space-between; gap: 15px; padding-top: 13px; border-top: 1px solid #f1e7e7; }
+.price-label { display: block; color: var(--muted); font-size: 9px; }
+.hotel-price { font-family: "Playfair Display", Georgia, serif; font-size: 21px; line-height: 1.3; }
+.hotel-price small { font: 10px "DM Sans", Arial, sans-serif; color: var(--muted); }
+.card-button { display: inline-flex; align-items: center; gap: 11px; padding: 9px 0 7px 9px; color: var(--rose-deep); background: transparent; border: 0; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.card-button:hover { color: #783d50; }
+.loading-card, .empty-state { padding: 28px; border: 1px dashed var(--line); color: var(--muted); background: #fff; font-size: 12px; }
+.empty-state h3 { color: var(--ink); font-size: 19px; margin: 0 0 7px; }
+.empty-state p { margin: 0; }
+
+.rooms-section { padding-top: 61px; }
+.quiet-button { border: 0; padding: 7px 0 4px 12px; color: var(--muted); background: none; font-size: 11px; }
+.muted-copy { margin-top: -12px; color: var(--muted); font-size: 12px; }
+.room-list { display: grid; gap: 10px; }
+.room-card { display: grid; grid-template-columns: 1fr auto auto; gap: 24px; align-items: center; padding: 20px 22px; border: 1px solid var(--line); background: #fff; }
+.room-type { display: block; margin-bottom: 4px; color: var(--rose-deep); font-size: 9px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; }
+.room-card h3 { margin: 0 0 4px; font-size: 21px; }
+.room-meta { margin: 0; color: var(--muted); font-size: 11px; }
+.room-price { white-space: nowrap; text-align: right; }
+.room-price strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 23px; font-weight: 500; }
+.room-price small { color: var(--muted); font-size: 9px; }
+.room-card .button { min-width: 135px; }
+
+.booking-section { padding-top: 60px; }
+.booking-panel { display: grid; grid-template-columns: .95fr 1fr; gap: 8%; padding: 38px 42px; background: rgba(255, 244, 244, .94); border: 1px solid #f0d6dd; }
+.booking-intro h2 { margin-bottom: 15px; font-size: 32px; }
+.booking-intro > p:not(.eyebrow) { max-width: 365px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.selected-room-summary { margin-top: 28px; padding: 15px 16px; background: rgba(255,255,255,.72); border-left: 2px solid var(--rose); }
+.selected-room-summary strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 19px; font-weight: 500; }
+.selected-room-summary span { color: var(--muted); font-size: 10px; }
+.booking-form { display: grid; gap: 13px; align-content: start; }
+.form-field { display: grid; gap: 6px; color: #76656b; font-size: 10px; font-weight: 600; }
+.form-field input, .form-field select { width: 100%; height: 42px; padding: 0 12px; color: var(--ink); border: 1px solid #e8d8db; border-radius: 1px; background: #fffdfb; font-size: 11px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.button-wide { width: 100%; margin-top: 2px; }
+.form-footnote { margin: -2px 0 0; color: var(--muted); font-size: 9px; line-height: 1.6; }
+
+.bookings-section { padding-top: 74px; padding-bottom: 88px; }
+.booking-filter { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 10px; }
+.booking-filter select { min-width: 150px; height: 36px; padding: 0 10px; color: var(--ink); border: 1px solid var(--line); background: #fff; font-size: 10px; }
+.booking-list { display: grid; gap: 10px; }
+.booking-card { display: grid; grid-template-columns: minmax(200px, 1.2fr) minmax(160px, 1fr) minmax(130px, .8fr) auto; align-items: center; gap: 24px; padding: 19px 21px; border: 1px solid var(--line); background: #fff; }
+.booking-number { color: var(--muted); font-size: 9px; letter-spacing: 1px; }
+.booking-card h3 { margin: 3px 0 4px; font-size: 20px; }
+.booking-card p { margin: 0; color: var(--muted); font-size: 10px; }
+.booking-date strong { display: block; font-size: 11px; font-weight: 600; }
+.booking-date span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+.booking-total { text-align: right; }
+.booking-total strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 23px; font-weight: 500; }
+.status-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 5px; padding: 4px 7px; background: #f5eeee; color: #76515f; border-radius: 2px; font-size: 9px; }
+.status-pill::before { content: ""; width: 5px; height: 5px; background: currentColor; border-radius: 50%; }
+.status-pill.confirmed, .status-pill.completed { color: #3b755e; background: #edf5f0; }
+.status-pill.cancelled { color: #8f6972; background: #f5eded; }
+.booking-actions { display: flex; flex-direction: column; gap: 7px; min-width: 110px; }
+.small-action { padding: 6px 9px; border: 1px solid var(--line); color: var(--ink); background: #fff; font-size: 9px; }
+.small-action:hover { border-color: var(--rose); background: #fff7f7; }
+.small-action.danger { color: #8b4859; }
+
+.site-footer { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 25px max(36px, calc((100% - 1220px) / 2)); background-color: #fff0f0; background-image: none; border-top: 1px solid #efcfd7; }
+.brand-footer { min-width: unset; }
+.brand-footer .brand-mark { width: 31px; height: 31px; font-size: 22px; }
+.brand-footer .brand-copy strong { font-size: 17px; }
+.brand-footer .brand-copy small { font-size: 7px; }
+.site-footer p { margin: 0; color: #6d4350; font-size: 12px; font-weight: 700; letter-spacing: .1px; }
+.footer-top { color: var(--rose-deep); font-size: 10px; font-weight: 700; }
+
+@media (max-width: 1050px) {
+    .site-header, .hero, .search-wrap, .section-block { width: min(100% - 40px, 850px); }
+    .hero { gap: 25px; padding-top: 48px; }
+    .hero-art { min-height: 310px; }
+    .search-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    .field { border-right: 0; border-bottom: 1px solid #eee4e4; min-height: 53px; }
+    .search-button { min-height: 53px; }
+    .field-guests { border-bottom: 0; }
+    .hotel-grid { gap: 14px; }
+    .hotel-card-body { padding: 17px 15px 14px; }
+    .hotel-card h3 { font-size: 20px; }
+    .hotel-card-bottom { gap: 8px; }
+    .card-button { gap: 5px; }
+    .booking-panel { gap: 5%; padding: 32px; }
+    .booking-card { grid-template-columns: 1.1fr 1fr auto; gap: 16px; }
+    .booking-actions { grid-column: 1 / -1; flex-direction: row; justify-content: flex-end; }
+}
+@media (max-width: 720px) {
+    .site-header { width: calc(100% - 32px); height: 70px; }
+    .brand { min-width: 0; }
+    .brand-mark { width: 34px; height: 34px; font-size: 24px; }
+    .brand-copy strong { font-size: 18px; }
+    .main-nav { gap: 13px; }
+    .nav-link { font-size: 10px; }
+    .nav-link.active::after { bottom: -25px; }
+    .header-cta { display: none; }
+    .hero { width: calc(100% - 32px); display: flex; flex-direction: column; align-items: stretch; gap: 28px; padding: 43px 0 35px; }
+    .hero-copy { padding-left: 0; }
+    h1 { font-size: clamp(36px, 9vw, 48px); }
+    .hero-description { font-size: 13px; }
+    .hero-footnote { margin-top: 27px; }
+    .hero-art { min-height: 260px; border-bottom-right-radius: 58px; }
+    .art-caption { left: 23px; right: 23px; top: 22px; font-size: 7px; }
+    .art-side-label { left: 24px; bottom: 24px; }
+    .search-wrap, .section-block { width: calc(100% - 32px); }
+    .search-wrap { padding: 25px 16px 21px; }
+    .search-heading, .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .search-heading h2, .section-heading h2 { font-size: 27px; }
+    .search-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 5px; }
+    .field { padding: 7px; gap: 6px; }
+    .field-icon { font-size: 17px; }
+    .field-content small { font-size: 7px; }
+    .field input, .field select { font-size: 10px; }
+    .field-destination { grid-column: 1 / 2; }
+    .field-guests { border-bottom: 1px solid #eee4e4; }
+    .search-button { grid-column: 1 / -1; }
+    .section-block { padding-top: 53px; }
+    .section-heading { margin-bottom: 21px; }
+    .section-heading .eyebrow { margin-bottom: 8px; }
+    .hotel-grid { grid-template-columns: 1fr; gap: 15px; }
+    .hotel-card { display: grid; grid-template-columns: 35% 1fr; }
+    .hotel-card-top { height: 100%; min-height: 218px; }
+    .hotel-card-body { padding: 16px 13px 13px; }
+    .hotel-card h3 { font-size: 19px; }
+    .hotel-address { font-size: 10px; }
+    .hotel-card-bottom { align-items: flex-start; flex-direction: column; gap: 5px; }
+    .card-button { padding: 4px 0; }
+    .rooms-section { padding-top: 45px; }
+    .room-card { grid-template-columns: 1fr auto; gap: 12px; padding: 15px; }
+    .room-card h3 { font-size: 18px; }
+    .room-price strong { font-size: 20px; }
+    .room-card .button { grid-column: 1 / -1; width: 100%; }
+    .booking-panel { grid-template-columns: 1fr; gap: 25px; padding: 24px 18px; }
+    .booking-intro h2 { font-size: 28px; }
+    .booking-intro > p:not(.eyebrow) { margin-bottom: 0; }
+    .selected-room-summary { margin-top: 18px; }
+    .form-row { gap: 8px; }
+    .booking-filter { width: 100%; justify-content: space-between; }
+    .booking-filter select { flex: 1; max-width: 220px; }
+    .booking-card { grid-template-columns: 1fr auto; gap: 13px; padding: 16px; }
+    .booking-card h3 { font-size: 18px; }
+    .booking-date { grid-column: 1 / -1; }
+    .booking-total { text-align: left; }
+    .booking-actions { grid-column: 1 / -1; justify-content: flex-start; }
+    .site-footer { align-items: flex-start; flex-wrap: wrap; padding: 22px 16px; gap: 15px; }
+    .site-footer p { width: 100%; order: 3; }
+}

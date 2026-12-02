@@ -1,0 +1,51 @@
+### 1. Получить все отели
+GET http://localhost:8080/api/hotels
+
+### 2. Найти отели по городу
+GET http://localhost:8080/api/hotels?city=Казань
+
+### 3. Найти отели по части названия
+GET http://localhost:8080/api/hotels?name=grand
+
+### 4. Получить один отель
+GET http://localhost:8080/api/hotels/1
+
+### 5. Создать отель
+POST http://localhost:8080/api/hotels
+Content-Type: application/json
+
+{
+  "name": "Demo Hotel",
+  "city": "Тверь",
+  "address": "Улица Ленина, 5"
+}
+
+### 6. Полностью обновить отель
+PUT http://localhost:8080/api/hotels/3
+Content-Type: application/json
+
+{
+  "name": "New Hotel",
+  "city": "Томск",
+  "address": "Улица Пушкина, 1"
+}
+
+### 7. Частично изменить отель
+PATCH http://localhost:8080/api/hotels/1
+Content-Type: application/json
+
+{
+  "city": "Санкт-Петербург"
+}
+
+### 8. Получить номера отеля
+GET http://localhost:8080/api/hotels/1/rooms
+
+### 9. Найти номера по вместимости
+GET http://localhost:8080/api/hotels/1/rooms?capacity=2
+
+### 10. Найти номера по диапазону цены
+GET http://localhost:8080/api/hotels/1/rooms?minPrice=2000&maxPrice=6000
+
+### 11. Удалить отель
+DELETE http://localhost:8080/api/hotels/1

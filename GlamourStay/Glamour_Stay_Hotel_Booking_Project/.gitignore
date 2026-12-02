@@ -1,0 +1,24 @@
+# Maven / Java
+target/
+*.class
+*.jar
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+
+# Локальная файловая база H2 (не отправляем учебные данные в Git)
+/glamour-stay-db.mv.db
+/glamour-stay-db.trace.db
+/glamour-stay-db.lock.db
